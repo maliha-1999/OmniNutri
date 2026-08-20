@@ -1,119 +1,135 @@
 # 🥗 OmniNutri – AI Nutrition & Lifestyle Tracker
 
-A personalized nutrition tracker with an AI assistant, built for South Asian food culture. Supports meal logging via text or food photo, daily calorie/water/macro tracking, and a 40+ question onboarding wizard.
+OmniNutri is a personalized AI-powered nutrition and lifestyle platform designed with **South Asian food culture** in mind. It helps users track meals, calories, water, and macronutrients while using AI to analyze food from text or images and provide personalized nutrition insights.
+
+## 🌐 Live Preview
+
+👉 [OmniNutri – AI Nutrition & Lifestyle Tracker](https://omninutrihealth.netlify.app/)
 
 ---
 
-## 🌐 Live Preview
-👉 *[OmniNutri – AI Nutrition & Lifestyle Tracker](https://omninutrihealth.netlify.app/)*
+## 👤 How to Use
+
+1. Open the [OmniNutri Live Preview](https://omninutrihealth.netlify.app/).
+2. Create an account using your **email address and password**.
+3. Check your email for the **account verification email**.
+4. Click the verification link to verify your account.
+5. Return to OmniNutri and sign in using the **same verified email and password**.
+6. Complete the onboarding process by providing your health, lifestyle, dietary, and food preferences.
+7. Explore your personalized dashboard and use the AI assistant to log meals using text or food images.
+
+> **Note:** Email verification is required before using the application. Please use an email address that you can access during registration.
 
 ---
 
 ## 📌 Project Overview
 
-OmniNutri is an MVP-ready full-stack nutrition app designed to give users a personalized health dashboard based on their profile, goals, and daily intake. The focus is on **AI-powered food analysis, South Asian diet support, and a clean, extensible architecture**.
+OmniNutri is an **MVP-ready full-stack nutrition application** that creates a personalized health dashboard based on a user's profile, goals, dietary preferences, and daily intake.
 
----
+The platform focuses on three main areas:
 
-## 🛠️ Tech Stack
+- **AI-powered food analysis**
+- **Personalized nutrition and lifestyle tracking**
+- **South Asian dietary preferences**
 
-* React (Vite) + Supabase JS SDK
-* FastAPI + Uvicorn
-* Supabase (Auth + Postgres)
-* Gemini Vision API (food image analysis)
-* Groq / local LLM (text meal analysis)
-* Optional: ChromaDB + sentence-transformers (RAG)
+Users can manually log meals or upload food images for AI-powered analysis. The application then converts the input into structured nutrition information that can be used for daily calorie, water, and macro tracking.
+
+OmniNutri also supports dietary preferences such as **halal food, avoiding pork or beef, and allergy-related restrictions**, making the platform more relevant to users with specific dietary needs.
 
 ---
 
 ## ✨ Key Features
 
-* Email/password auth with verification (OTP-style link)
-* 40+ question onboarding wizard (sliders, matrix, time ranges, multi-choice)
-* Personalized dashboard — BMI, TDEE, calorie & water targets
-* Manual meal logging + AI food scan (image → nutrition JSON)
-* Weekly calorie strip and daily macro breakdown
-* Unified `/chat` API endpoint for text and image inputs
+### 🔐 Authentication
+
+- Email and password registration
+- Email verification before account access
+- Secure user authentication through Supabase
+- Per-user data protection using Row-Level Security (RLS)
+
+### 🧑‍💻 Personalized Onboarding
+
+- Health and lifestyle information
+- Dietary and food preferences
+- Personalized nutrition goals
+- Flexible onboarding data stored using PostgreSQL JSONB
+
+### 📊 Personalized Dashboard
+
+- BMI calculation
+- TDEE calculation
+- Daily calorie targets
+- Daily water targets
+- Macronutrient tracking
+- Weekly calorie overview
+
+### 🍱 AI Meal Logging
+
+- Manual meal logging
+- Text-based meal analysis
+- Food image analysis
+- AI-generated structured nutrition information
+- Unified `/chat` API for text and image inputs
+
+### 🧠 AI Architecture
+
+- Multi-agent architecture using:
+  - **Watcher** for food image analysis
+  - **Finder** for nutrition and food-related information
+  - **Brain** for personalization, calculations, and recommendations
+- Gemini Vision for image-based food analysis
+- Groq / local LLM support for text-based meal analysis
+- Designed for future RAG integration
 
 ---
 
-## 🧠 Development Notes
-
-Key areas of focus during development:
-
-* Multi-agent AI architecture (Watcher / Finder / Brain)
-* Supabase RLS policies for secure per-user data access
-* JSONB storage for flexible onboarding answers
-* Fallback handling for external AI API failures
-* Designing for extensibility toward RAG + LangGraph orchestration
-
----
-
-## 🚀 Getting Started
+## 🛠️ Tech Stack
 
 ### Frontend
-```bash
-cd omninutri-web
-npm install
-npm run dev
-```
 
-Create `omninutri-web/.env`:
-```env
-VITE_SUPABASE_URL=https://YOURPROJECT.supabase.co
-VITE_SUPABASE_ANON_KEY=YOUR_ANON_KEY
-VITE_BACKEND_URL=http://127.0.0.1:8000
-```
+- React (Vite)
+- Tailwind CSS
+- Supabase JavaScript SDK
 
 ### Backend
-```bash
-cd omninutri-backend
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-python -m uvicorn app.main:app --reload
-```
 
-Create `omninutri-backend/.env`:
-```env
-GEMINI_API_KEY=YOUR_KEY
-GROQ_API_KEY=YOUR_KEY
-```
+- Python
+- FastAPI
+- Uvicorn
 
-> API docs available at `http://127.0.0.1:8000/docs`
+### Database & Authentication
 
----
+- Supabase
+- PostgreSQL
+- Supabase Authentication
+- Row-Level Security (RLS)
+- JSONB
 
-## 📂 Project Structure
+### AI / Machine Learning
 
-```
-omninutri-backend/
-├── app/
-│   ├── main.py
-│   ├── routes/chat.py
-│   ├── agents/
-│   │   ├── watcher.py       # image → nutrition
-│   │   ├── finder.py        # text → nutrition
-│   │   └── brain.py         # BMI / TDEE / advice
-│   ├── services/rag.py
-│   └── models/schemas.py
-
-omninutri-web/
-├── src/
-│   ├── App.jsx
-│   ├── onboardingSteps.js
-│   ├── components/OnboardingWizard.jsx
-│   └── lib/supabase.js
-```
+- Gemini Vision API
+- Groq
+- Local LLM support
+- ChromaDB
+- Sentence Transformers
 
 ---
 
-## 🔮 Future Improvements
+## 🧠 Development Highlights
 
-* RAG-powered meal suggestions using ChromaDB
-* Full food diary screen (search, edit, history)
-* Habit reminders and streak tracking
-* LangGraph multi-agent orchestration
-* Google Fit / Apple Health integration
+### Multi-Agent AI Architecture
 
----
+OmniNutri uses a modular multi-agent architecture designed to separate different AI responsibilities:
+
+```text
+User Input
+    │
+    ├── Text ──────────────► Finder
+    │
+    └── Food Image ────────► Watcher
+                              │
+                              ▼
+                            Brain
+                              │
+                              ▼
+                    Personalized Response
